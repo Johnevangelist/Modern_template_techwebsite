@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hexora Labs LLC — Digital Modernization & Growth</title>
+<meta name="description" content="Hexora Labs helps businesses modernize, scale, and dominate their digital presence through software, cybersecurity, and marketing." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ─── RESET & BASE ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–black: #0a0a0a;
+–off-black: #111111;
+–dark: #181818;
+–mid: #2a2a2a;
+–border: #242424;
+–muted: #666666;
+–light-muted: #999999;
+–off-white: #f5f4f0;
+–white: #ffffff;
+–accent: #c8f53e;          /* sharp lime — used sparingly */
+–accent-dim: rgba(200,245,62,.12);
+–font-display: ‘Sora’, sans-serif;
+–font-body: ‘DM Sans’, sans-serif;
+–font-mono: ‘DM Mono’, monospace;
+–ease: cubic-bezier(.22,.68,0,1.2);
+–ease-smooth: cubic-bezier(.4,0,.2,1);
+–radius: 4px;
+–radius-lg: 12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: var(–font-body);
+background: var(–off-white);
+color: var(–black);
+line-height: 1.6;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────────────── */
+.cursor-dot {
+width: 8px; height: 8px;
+background: var(–black);
+border-radius: 50%;
+position: fixed; top: 0; left: 0;
+pointer-events: none; z-index: 9999;
+transform: translate(-50%,-50%);
+transition: transform .1s var(–ease-smooth), background .2s;
+}
+.cursor-ring {
+width: 36px; height: 36px;
+border: 1.5px solid rgba(10,10,10,.3);
+border-radius: 50%;
+position: fixed; top: 0; left: 0;
+pointer-events: none; z-index: 9998;
+transform: translate(-50%,-50%);
+transition: transform .18s var(–ease-smooth), width .25s var(–ease), height .25s var(–ease), border-color .2s;
+}
+.cursor-ring.hover {
+width: 56px; height: 56px;
+border-color: var(–accent);
+}
+.cursor-dot.hover { background: var(–accent); }
+
+/* ─── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(–off-white); }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+
+/* ─── TYPOGRAPHY ────────────────────────────────────────── */
+h1,h2,h3,h4 {
+font-family: var(–font-display);
+font-weight: 600;
+line-height: 1.1;
+letter-spacing: -.02em;
+}
+h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 500; }
+p  { font-size: clamp(.95rem, 1.2vw, 1.05rem); font-weight: 300; }
+
+.label {
+font-family: var(–font-mono);
+font-size: .72rem;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+/* ─── LAYOUT HELPERS ────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+.container–wide { max-width: 1400px; margin: 0 auto; padding: 0 48px; }
+section { position: relative; }
+
+/* ─── BUTTONS ───────────────────────────────────────────── */
+.btn {
+display: inline-flex; align-items: center; gap: 8px;
+font-family: var(–font-display);
+font-size: .9rem; font-weight: 500;
+padding: 14px 28px;
+border-radius: 3px;
+cursor: pointer; /* fixed: was cursor:none — broke clicks on desktop & mobile */
+text-decoration: none;
+transition: all .25s var(–ease-smooth);
+position: relative; overflow: hidden;
+letter-spacing: -.01em;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+}
+.btn-primary {
+background: var(–black);
+color: var(–white);
+border: 1.5px solid var(–black);
+}
+.btn-primary:hover {
+background: var(–accent);
+color: var(–black);
+border-color: var(–accent);
+}
+.btn-primary:active { transform: scale(.98); }
+.btn-ghost {
+background: transparent;
+color: var(–black);
+border: 1.5px solid rgba(10,10,10,.2);
+}
+.btn-ghost:hover {
+border-color: var(–black);
+background: var(–black);
+color: var(–white);
+}
+.btn-ghost:active { transform: scale(.98); }
+.btn-white {
+background: var(–white);
+color: var(–black);
+border: 1.5px solid var(–white);
+}
+.btn-white:hover {
+background: var(–accent);
+border-color: var(–accent);
+}
+.btn-white:active { transform: scale(.98); }
+.btn svg { transition: transform .2s var(–ease); flex-shrink: 0; }
+.btn:hover svg { transform: translate(2px,-2px); }
+
+/* ─── NAV ───────────────────────────────────────────────── */
+nav {
+position: fixed; top: 0; left: 0; right: 0;
+z-index: 9000; /* raised above all page content */
+padding: 0 48px;
+display: flex; align-items: center; justify-content: space-between;
+height: 72px;
+transition: background .3s ease, backdrop-filter .3s ease, border-color .3s ease;
+border-bottom: 1px solid transparent;
+/* ensure nav itself never clips pointer events */
+pointer-events: auto;
+}
+nav.scrolled {
+background: rgba(245,244,240,.94);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-color: rgba(10,10,10,.09);
+box-shadow: 0 1px 0 rgba(10,10,10,.06);
+}
+.nav-logo {
+font-family: var(–font-display);
+font-weight: 700;
+font-size: 1.1rem;
+letter-spacing: -.03em;
+color: var(–black);
+text-decoration: none;
+display: flex; align-items: center; gap: 10px;
+cursor: pointer;
+/* prevent cursor:none inherited from body from breaking clicks */
+pointer-events: auto;
+}
+.logo-mark {
+width: 32px; height: 32px;
+background: var(–black);
+border-radius: 6px;
+display: grid; place-items: center;
+position: relative;
+overflow: hidden;
+flex-shrink: 0;
+}
+.logo-mark::after {
+content: ‘’;
+position: absolute;
+width: 14px; height: 14px;
+background: var(–accent);
+clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+}
+.nav-links {
+display: flex; gap: 36px; list-style: none;
+align-items: center;
+}
+.nav-links a {
+font-family: var(–font-body);
+font-size: .88rem; font-weight: 400;
+color: var(–black);
+text-decoration: none;
+opacity: .65;
+transition: opacity .2s;
+position: relative;
+cursor: pointer;
+pointer-events: auto;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-links a.coming::after {
+content: ‘Soon’;
+font-family: var(–font-mono);
+font-size: .6rem;
+background: var(–accent);
+color: var(–black);
+padding: 1px 5px;
+border-radius: 2px;
+margin-left: 5px;
+vertical-align: super;
+}
+.nav-cta {
+display: flex; gap: 10px;
+align-items: center;
+}
+.hamburger {
+display: none;
+cursor: pointer;
+pointer-events: auto;
+}
+
+/* ─── MOBILE MENU OVERLAY ───────────────────────────────── */
+.mobile-menu {
+display: none;
+position: fixed; top: 72px; left: 0; right: 0;
+background: rgba(245,244,240,.98);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(10,10,10,.08);
+z-index: 8999;
+flex-direction: column;
+padding: 16px 24px 24px;
+gap: 2px;
+box-shadow: 0 8px 32px rgba(0,0,0,.08);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+font-family: var(–font-body);
+font-size: 1rem;
+font-weight: 400;
+color: var(–black);
+text-decoration: none;
+padding: 14px 4px;
+border-bottom: 1px solid rgba(10,10,10,.06);
+display: flex; align-items: center; justify-content: space-between;
+cursor: pointer;
+pointer-events: auto;
+transition: opacity .15s;
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { opacity: .6; }
+.mobile-menu a.coming-mobile::after {
+content: ‘Coming Soon’;
+font-family: var(–font-mono);
+font-size: .62rem;
+letter-spacing: .08em;
+text-transform: uppercase;
+background: var(–accent);
+color: var(–black);
+padding: 3px 8px;
+border-radius: 3px;
+}
+.mobile-menu .mobile-cta {
+margin-top: 16px;
+display: flex; gap: 10px;
+}
+.mobile-menu .mobile-cta .btn {
+flex: 1;
+justify-content: center;
+padding: 13px 16px;
+font-size: .85rem;
+}
+
+/* ─── HERO ──────────────────────────────────────────────── */
+#home {
+min-height: 100vh;
+display: flex; flex-direction: column; justify-content: flex-end;
+padding-top: 72px; /* clears fixed nav height */
+padding-bottom: 80px;
+background: var(–off-white);
+position: relative;
+overflow: hidden;
+}
+.hero-bg-grid {
+position: absolute; inset: 0;
+background-image:
+linear-gradient(rgba(10,10,10,.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(10,10,10,.04) 1px, transparent 1px);
+background-size: 64px 64px;
+pointer-events: none;
+}
+.hero-bg-glow {
+position: absolute;
+width: 800px; height: 800px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(200,245,62,.18) 0%, transparent 70%);
+top: -200px; right: -100px;
+pointer-events: none;
+animation: glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse {
+0%,100% { opacity: .6; transform: scale(1); }
+50% { opacity: 1; transform: scale(1.05); }
+}
+.hero-eyebrow {
+display: flex; align-items: center; gap: 12px;
+margin-bottom: 36px;
+}
+.hero-pill {
+font-family: var(–font-mono);
+font-size: .68rem;
+letter-spacing: .1em;
+text-transform: uppercase;
+color: var(–muted);
+background: rgba(10,10,10,.06);
+border: 1px solid rgba(10,10,10,.1);
+padding: 6px 14px;
+border-radius: 100px;
+display: flex; align-items: center; gap: 8px;
+}
+.hero-pill-dot {
+width: 6px; height: 6px;
+background: var(–accent);
+border-radius: 50%;
+animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+
+.hero-headline {
+max-width: 900px;
+margin-bottom: 28px;
+}
+.hero-headline .line { display: block; overflow: hidden; }
+.hero-headline .line span {
+display: block;
+animation: slideUp .9s var(–ease) both;
+}
+.hero-headline .line:nth-child(2) span { animation-delay: .1s; }
+.hero-headline .line:nth-child(3) span { animation-delay: .2s; }
+@keyframes slideUp {
+from { transform: translateY(110%); opacity: 0; }
+to   { transform: translateY(0);    opacity: 1; }
+}
+
+.hero-accent-word { color: var(–black); position: relative; display: inline-block; }
+.hero-accent-word::after {
+content: ‘’;
+position: absolute;
+bottom: 4px; left: 0; right: 0;
+height: 3px;
+background: var(–accent);
+border-radius: 2px;
+transform: scaleX(0); transform-origin: left;
+animation: underlineIn 1s var(–ease) .6s both;
+}
+@keyframes underlineIn { to { transform: scaleX(1); } }
+
+.hero-sub {
+max-width: 540px;
+color: var(–muted);
+margin-bottom: 44px;
+font-size: 1.05rem;
+line-height: 1.75;
+animation: fadeIn 1s ease .5s both;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeIn 1s ease .7s both; }
+
+.hero-stats {
+margin-top: 80px;
+display: flex; gap: 0;
+border-top: 1px solid rgba(10,10,10,.1);
+animation: fadeIn 1s ease .9s both;
+}
+.stat-item {
+flex: 1;
+padding: 32px 0 0;
+border-right: 1px solid rgba(10,10,10,.1);
+padding-right: 40px; padding-left: 0;
+margin-right: 40px;
+}
+.stat-item:last-child { border-right: none; margin-right: 0; }
+.stat-number {
+font-family: var(–font-display);
+font-size: clamp(2rem, 3.5vw, 2.8rem);
+font-weight: 700;
+letter-spacing: -.04em;
+color: var(–black);
+line-height: 1;
+margin-bottom: 6px;
+}
+.stat-label { color: var(–muted); font-size: .85rem; font-weight: 300; }
+
+/* ─── MARQUEE ────────────────────────────────────────────── */
+.marquee-section {
+background: var(–black);
+padding: 18px 0;
+overflow: hidden;
+border-top: 1px solid var(–border);
+}
+.marquee-track {
+display: flex; gap: 64px;
+animation: marquee 28s linear infinite;
+width: max-content;
+}
+.marquee-item {
+font-family: var(–font-mono);
+font-size: .72rem;
+letter-spacing: .14em;
+text-transform: uppercase;
+color: rgba(255,255,255,.35);
+white-space: nowrap;
+display: flex; align-items: center; gap: 64px;
+}
+.marquee-item::after {
+content: ‘◆’;
+color: var(–accent);
+font-size: .5rem;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── SECTION ANATOMY ────────────────────────────────────── */
+.section-pad { padding: 120px 0; }
+.section-pad-sm { padding: 80px 0; }
+
+.section-header { margin-bottom: 72px; }
+.section-header .label { margin-bottom: 20px; display: block; }
+.section-header h2 { max-width: 640px; }
+.section-header p {
+max-width: 520px;
+color: var(–muted);
+margin-top: 20px;
+line-height: 1.8;
+}
+
+/* ─── PROBLEM SECTION ────────────────────────────────────── */
+#problem {
+background: var(–black);
+color: var(–white);
+padding: 120px 0;
+}
+.problem-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: start;
+}
+.problem-left h2 { color: var(–white); max-width: 480px; }
+.problem-left h2 em {
+font-style: normal;
+color: var(–accent);
+}
+.problem-left p {
+color: rgba(255,255,255,.5);
+margin-top: 24px;
+max-width: 420px;
+line-height: 1.8;
+}
+.problem-items { display: flex; flex-direction: column; gap: 1px; }
+.problem-item {
+border-top: 1px solid rgba(255,255,255,.08);
+padding: 28px 0;
+display: grid;
+grid-template-columns: 32px 1fr;
+gap: 20px;
+align-items: start;
+transition: background .2s;
+}
+.problem-item:last-child { border-bottom: 1px solid rgba(255,255,255,.08); }
+.problem-num {
+font-family: var(–font-mono);
+font-size: .68rem;
+color: var(–accent);
+padding-top: 3px;
+}
+.problem-item h4 {
+font-family: var(–font-display);
+font-size: 1rem;
+font-weight: 500;
+color: var(–white);
+margin-bottom: 6px;
+letter-spacing: -.01em;
+}
+.problem-item p {
+font-size: .88rem;
+color: rgba(255,255,255,.4);
+line-height: 1.65;
+}
+
+/* ─── SOLUTION ───────────────────────────────────────────── */
+#solution { padding: 120px 0; background: var(–off-white); }
+.solution-intro {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: end;
+margin-bottom: 80px;
+}
+.solution-steps {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+background: rgba(10,10,10,.08);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.step-card {
+background: var(–off-white);
+padding: 44px 36px;
+transition: background .2s;
+}
+.step-card:hover { background: var(–white); }
+.step-icon {
+width: 44px; height: 44px;
+background: var(–black);
+border-radius: 10px;
+display: grid; place-items: center;
+margin-bottom: 28px;
+}
+.step-icon svg { color: var(–accent); }
+.step-card h3 {
+font-size: 1.1rem;
+font-weight: 600;
+margin-bottom: 14px;
+letter-spacing: -.02em;
+}
+.step-card p { font-size: .88rem; color: var(–muted); line-height: 1.7; }
+.step-num {
+font-family: var(–font-mono);
+font-size: .65rem;
+letter-spacing: .1em;
+color: var(–accent);
+margin-bottom: 12px;
+display: block;
+}
+
+/* ─── SERVICES ───────────────────────────────────────────── */
+#services { padding: 120px 0; background: var(–white); }
+.services-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+background: rgba(10,10,10,.07);
+border-radius: var(–radius-lg);
+overflow: hidden;
+margin-bottom: 2px;
+}
+.services-bottom {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 2px;
+background: rgba(10,10,10,.07);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.service-card {
+background: var(–white);
+padding: 52px 44px;
+position: relative;
+transition: background .25s;
+overflow: hidden;
+}
+.service-card::before {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 3px;
+background: var(–accent);
+transform: scaleX(0); transform-origin: left;
+transition: transform .35s var(–ease-smooth);
+}
+.service-card:hover { background: var(–off-white); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-tag {
+font-family: var(–font-mono);
+font-size: .65rem;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 32px;
+display: flex; align-items: center; gap: 8px;
+}
+.service-tag::before {
+content: ‘’;
+width: 20px; height: 1px;
+background: var(–muted);
+}
+.service-card h3 {
+font-size: 1.35rem;
+font-weight: 600;
+margin-bottom: 18px;
+letter-spacing: -.025em;
+}
+.service-card p { font-size: .9rem; color: var(–muted); line-height: 1.75; margin-bottom: 28px; }
+.service-list {
+list-style: none;
+display: flex; flex-direction: column; gap: 10px;
+}
+.service-list li {
+font-size: .85rem;
+color: var(–light-muted);
+display: flex; align-items: center; gap: 10px;
+}
+.service-list li::before {
+content: ‘→’;
+font-size: .75rem;
+color: var(–accent);
+flex-shrink: 0;
+}
+.service-link {
+display: inline-flex; align-items: center; gap: 8px;
+font-family: var(–font-display);
+font-size: .85rem;
+font-weight: 500;
+color: var(–black);
+text-decoration: none;
+margin-top: 32px;
+transition: gap .2s;
+}
+.service-link:hover { gap: 14px; }
+
+/* ─── TRUST ──────────────────────────────────────────────── */
+#trust { padding: 120px 0; background: var(–off-white); }
+.trust-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: center;
+}
+.trust-numbers {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+background: rgba(10,10,10,.08);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.trust-num-card {
+background: var(–off-white);
+padding: 44px 36px;
+}
+.trust-num-card:first-child {
+background: var(–black);
+}
+.trust-num-card:first-child .trust-big { color: var(–accent); }
+.trust-num-card:first-child .trust-desc { color: rgba(255,255,255,.45); }
+.trust-big {
+font-family: var(–font-display);
+font-size: clamp(2.4rem, 4vw, 3.4rem);
+font-weight: 700;
+letter-spacing: -.05em;
+line-height: 1;
+margin-bottom: 8px;
+}
+.trust-desc { font-size: .85rem; color: var(–muted); font-weight: 300; line-height: 1.5; }
+.trust-right h2 { margin-bottom: 24px; }
+.trust-right p { color: var(–muted); margin-bottom: 20px; line-height: 1.8; font-size: .95rem; }
+.trust-badges {
+display: flex; gap: 10px; flex-wrap: wrap; margin-top: 36px;
+}
+.badge {
+font-family: var(–font-mono);
+font-size: .65rem;
+letter-spacing: .1em;
+text-transform: uppercase;
+padding: 8px 16px;
+border: 1px solid rgba(10,10,10,.15);
+border-radius: 100px;
+color: var(–muted);
+background: var(–white);
+}
+
+/* ─── TESTIMONIALS ───────────────────────────────────────── */
+#testimonials { padding: 120px 0; background: var(–white); }
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+background: rgba(10,10,10,.07);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.testimonial-card {
+background: var(–white);
+padding: 48px 40px;
+transition: background .2s;
+}
+.testimonial-card:hover { background: var(–off-white); }
+.stars { color: var(–accent); font-size: .85rem; margin-bottom: 24px; letter-spacing: 2px; }
+.testimonial-card blockquote {
+font-size: .95rem;
+color: var(–black);
+line-height: 1.75;
+font-weight: 300;
+margin-bottom: 28px;
+font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar {
+width: 42px; height: 42px;
+border-radius: 50%;
+background: var(–off-white);
+display: flex; align-items: center; justify-content: center;
+font-family: var(–font-display);
+font-weight: 600;
+font-size: .85rem;
+color: var(–black);
+border: 1.5px solid rgba(10,10,10,.1);
+flex-shrink: 0;
+}
+.author-name { font-size: .88rem; font-weight: 500; }
+.author-role { font-size: .78rem; color: var(–muted); font-weight: 300; }
+
+/* ─── CASE STUDIES ───────────────────────────────────────── */
+#work { padding: 120px 0; background: var(–off-white); }
+.work-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+background: rgba(10,10,10,.08);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.work-card {
+background: var(–off-white);
+padding: 56px 52px;
+position: relative;
+overflow: hidden;
+min-height: 340px;
+display: flex; flex-direction: column; justify-content: flex-end;
+cursor: none;
+transition: background .25s;
+}
+.work-card:hover { background: var(–white); }
+.work-card-img {
+position: absolute; inset: 0;
+display: grid; place-items: center;
+opacity: .04;
+font-family: var(–font-display);
+font-size: 9rem;
+font-weight: 800;
+color: var(–black);
+letter-spacing: -.06em;
+user-select: none;
+transition: opacity .3s, transform .4s var(–ease);
+}
+.work-card:hover .work-card-img { opacity: .07; transform: scale(1.04); }
+.work-tag {
+font-family: var(–font-mono);
+font-size: .65rem;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 18px;
+}
+.work-card h3 { font-size: 1.5rem; margin-bottom: 14px; }
+.work-card p { font-size: .88rem; color: var(–muted); line-height: 1.7; max-width: 380px; }
+.work-result {
+margin-top: 32px;
+display: inline-flex; align-items: center; gap: 10px;
+background: var(–black);
+color: var(–white);
+padding: 10px 20px;
+border-radius: 100px;
+font-family: var(–font-mono);
+font-size: .7rem;
+letter-spacing: .08em;
+}
+.result-dot { width: 6px; height: 6px; background: var(–accent); border-radius: 50%; }
+
+/* ─── FINAL CTA ──────────────────────────────────────────── */
+#cta-final {
+padding: 140px 0;
+background: var(–black);
+text-align: center;
+overflow: hidden;
+position: relative;
+}
+.cta-glow {
+position: absolute;
+width: 600px; height: 600px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(200,245,62,.12) 0%, transparent 70%);
+top: 50%; left: 50%;
+transform: translate(-50%,-50%);
+pointer-events: none;
+}
+#cta-final h2 { color: var(–white); margin-bottom: 20px; position: relative; }
+#cta-final p { color: rgba(255,255,255,.45); margin-bottom: 48px; font-size: 1rem; position: relative; }
+.cta-buttons { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; }
+
+/* ─── ABOUT ──────────────────────────────────────────────── */
+#about { padding: 120px 0; }
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: start;
+}
+.about-right h2 { margin-bottom: 28px; }
+.about-right p { color: var(–muted); margin-bottom: 20px; line-height: 1.85; font-size: .95rem; }
+.about-values {
+margin-top: 48px;
+display: flex; flex-direction: column; gap: 1px;
+background: rgba(10,10,10,.07);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.value-item {
+background: var(–white);
+padding: 24px 28px;
+display: flex; align-items: flex-start; gap: 18px;
+}
+.value-dot {
+width: 8px; height: 8px;
+background: var(–accent);
+border-radius: 50%;
+flex-shrink: 0;
+margin-top: 6px;
+}
+.value-item h4 { font-family: var(–font-display); font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+.value-item p { font-size: .83rem; color: var(–muted); line-height: 1.6; }
+
+.about-team {
+background: var(–black);
+border-radius: var(–radius-lg);
+padding: 52px 44px;
+color: var(–white);
+}
+.team-label { font-family: var(–font-mono); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 36px; display: block; }
+.team-member { margin-bottom: 28px; }
+.team-name { font-family: var(–font-display); font-size: 1.4rem; font-weight: 600; margin-bottom: 4px; }
+.team-role { color: var(–accent); font-family: var(–font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; display: block; }
+.team-bio { color: rgba(255,255,255,.5); font-size: .88rem; line-height: 1.75; margin-bottom: 28px; }
+.team-contact { display: flex; flex-direction: column; gap: 10px; }
+.contact-link {
+display: flex; align-items: center; gap: 12px;
+color: rgba(255,255,255,.6);
+text-decoration: none;
+font-size: .85rem;
+transition: color .2s;
+cursor: pointer; /* fixed: was cursor:none */
+}
+.contact-link:hover { color: var(–white); }
+.contact-link-icon {
+width: 32px; height: 32px;
+border: 1px solid rgba(255,255,255,.15);
+border-radius: 8px;
+display: grid; place-items: center;
+flex-shrink: 0;
+transition: border-color .2s, background .2s;
+}
+.contact-link:hover .contact-link-icon {
+border-color: var(–accent);
+background: rgba(200,245,62,.1);
+}
+
+/* ─── CONTACT ────────────────────────────────────────────── */
+#contact { padding: 120px 0; background: var(–white); }
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1.4fr;
+gap: 80px;
+align-items: start;
+}
+.contact-info h2 { margin-bottom: 20px; }
+.contact-info p { color: var(–muted); margin-bottom: 40px; line-height: 1.8; font-size: .95rem; }
+.contact-methods { display: flex; flex-direction: column; gap: 2px; }
+.contact-method {
+display: flex; align-items: center; gap: 16px;
+background: var(–off-white);
+padding: 20px 24px;
+border-radius: var(–radius);
+text-decoration: none;
+color: var(–black);
+transition: background .2s, color .2s;
+cursor: pointer; /* fixed: was cursor:none */
+}
+.contact-method:hover { background: var(–black); color: var(–white); }
+.method-icon {
+width: 40px; height: 40px;
+background: var(–white);
+border-radius: 10px;
+display: grid; place-items: center;
+flex-shrink: 0;
+transition: background .2s;
+}
+.contact-method:hover .method-icon { background: rgba(255,255,255,.1); }
+.method-label { font-size: .72rem; font-family: var(–font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(–muted); margin-bottom: 2px; transition: color .2s; }
+.contact-method:hover .method-label { color: rgba(255,255,255,.5); }
+.method-value { font-size: .9rem; font-weight: 500; }
+
+/* FORM */
+.contact-form-wrap {
+background: var(–off-white);
+border-radius: var(–radius-lg);
+padding: 52px 44px;
+}
+.form-title { font-family: var(–font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; letter-spacing: -.02em; }
+.form-sub { font-size: .85rem; color: var(–muted); margin-bottom: 36px; }
+.form-group { margin-bottom: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+label { display: block; font-size: .75rem; font-family: var(–font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(–muted); margin-bottom: 8px; }
+input, textarea, select {
+width: 100%;
+font-family: var(–font-body);
+font-size: .9rem;
+background: var(–white);
+border: 1.5px solid rgba(10,10,10,.1);
+border-radius: var(–radius);
+padding: 14px 16px;
+color: var(–black);
+transition: border-color .2s, box-shadow .2s;
+outline: none;
+cursor: text;
+appearance: none;
+}
+input:focus, textarea:focus, select:focus {
+border-color: var(–black);
+box-shadow: 0 0 0 3px rgba(10,10,10,.06);
+}
+textarea { resize: vertical; min-height: 120px; cursor: auto; }
+.form-note { font-size: .75rem; color: var(–muted); margin-top: 12px; }
+
+/* Form validation styles */
+.input-error {
+border-color: #e53935 !important;
+box-shadow: 0 0 0 3px rgba(229,57,53,.08) !important;
+}
+.field-error {
+display: block;
+font-size: .72rem;
+color: #e53935;
+margin-top: 5px;
+font-family: var(–font-mono);
+letter-spacing: .04em;
+}
+.form-submit-btn { border-radius: 3px; font-size: .9rem; }
+.form-submit-btn:disabled { opacity: .75; cursor: not-allowed; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin .8s linear infinite; display: inline-block; }
+
+/* ─── CERTIFICATIONS SECTION ────────────────────────────── */
+#certifications {
+padding: 120px 0;
+background: var(–black);
+color: var(–white);
+}
+.cert-intro {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: start;
+margin-bottom: 72px;
+}
+.cert-intro h2 { color: var(–white); }
+.cert-intro h2 em { font-style: normal; color: var(–accent); }
+.cert-intro p { color: rgba(255,255,255,.45); margin-top: 20px; line-height: 1.85; max-width: 440px; }
+
+.cert-groups {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+background: rgba(255,255,255,.06);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.cert-group {
+background: #111111;
+padding: 44px 36px;
+position: relative;
+transition: background .25s;
+}
+.cert-group:hover { background: #161616; }
+.cert-group-label {
+font-family: var(–font-mono);
+font-size: .65rem;
+letter-spacing: .14em;
+text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 28px;
+display: flex; align-items: center; gap: 10px;
+}
+.cert-group-label::before {
+content: ‘’;
+width: 18px; height: 1px;
+background: var(–accent);
+opacity: .5;
+}
+.cert-group h4 {
+font-family: var(–font-display);
+font-size: 1rem;
+font-weight: 600;
+color: var(–white);
+margin-bottom: 24px;
+letter-spacing: -.02em;
+}
+.cert-list {
+list-style: none;
+display: flex; flex-direction: column; gap: 12px;
+}
+.cert-list li {
+display: flex; align-items: flex-start; gap: 12px;
+font-size: .85rem;
+color: rgba(255,255,255,.5);
+line-height: 1.55;
+padding-bottom: 12px;
+border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.cert-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.cert-check {
+width: 18px; height: 18px;
+border: 1px solid rgba(200,245,62,.3);
+border-radius: 4px;
+display: grid; place-items: center;
+flex-shrink: 0;
+margin-top: 1px;
+}
+.cert-check::after {
+content: ‘’;
+width: 7px; height: 4px;
+border-left: 1.5px solid var(–accent);
+border-bottom: 1.5px solid var(–accent);
+transform: rotate(-45deg) translateY(-1px);
+}
+.cert-note {
+margin-top: 48px;
+display: flex; align-items: center; gap: 16px;
+padding: 20px 24px;
+background: rgba(200,245,62,.06);
+border: 1px solid rgba(200,245,62,.15);
+border-radius: var(–radius-lg);
+}
+.cert-note-icon {
+width: 36px; height: 36px;
+border-radius: 8px;
+background: rgba(200,245,62,.1);
+display: grid; place-items: center;
+flex-shrink: 0;
+}
+.cert-note p {
+font-size: .82rem;
+color: rgba(255,255,255,.45);
+line-height: 1.65;
+}
+.cert-note strong { color: rgba(255,255,255,.75); font-weight: 500; }
+
+/* ─── STANDARDS STRIP ────────────────────────────────────── */
+.standards-strip {
+background: var(–off-white);
+border-top: 1px solid rgba(10,10,10,.08);
+border-bottom: 1px solid rgba(10,10,10,.08);
+padding: 28px 0;
+overflow: hidden;
+}
+.standards-inner {
+display: flex; align-items: center;
+gap: 0;
+}
+.standards-label {
+font-family: var(–font-mono);
+font-size: .63rem;
+letter-spacing: .14em;
+text-transform: uppercase;
+color: var(–muted);
+white-space: nowrap;
+padding-right: 32px;
+border-right: 1px solid rgba(10,10,10,.1);
+margin-right: 32px;
+flex-shrink: 0;
+}
+.standards-pills {
+display: flex; gap: 10px; flex-wrap: wrap;
+}
+.std-pill {
+font-family: var(–font-mono);
+font-size: .63rem;
+letter-spacing: .09em;
+text-transform: uppercase;
+color: var(–muted);
+background: var(–white);
+border: 1px solid rgba(10,10,10,.1);
+padding: 7px 14px;
+border-radius: 100px;
+white-space: nowrap;
+display: flex; align-items: center; gap: 6px;
+transition: border-color .2s, color .2s;
+}
+.std-pill:hover { border-color: var(–black); color: var(–black); }
+.std-pill::before {
+content: ‘✓’;
+color: var(–accent);
+font-size: .6rem;
+}
+
+/* ─── UPGRADED TRUST SECTION ─────────────────────────────── */
+.trust-commitment {
+margin-top: 36px;
+padding: 24px 28px;
+background: var(–white);
+border-radius: var(–radius-lg);
+border-left: 3px solid var(–accent);
+}
+.trust-commitment p {
+font-size: .83rem;
+color: var(–muted);
+line-height: 1.75;
+font-style: italic;
+}
+.trust-commitment strong { color: var(–black); font-style: normal; font-weight: 500; }
+
+/* ─── FOOTER TRUST BAR ───────────────────────────────────── */
+.footer-trust-bar {
+border-top: 1px solid rgba(255,255,255,.06);
+border-bottom: 1px solid rgba(255,255,255,.06);
+padding: 28px 0;
+margin-bottom: 60px;
+display: flex;
+align-items: center;
+gap: 40px;
+flex-wrap: wrap;
+}
+.footer-trust-item {
+display: flex; align-items: center; gap: 10px;
+font-family: var(–font-mono);
+font-size: .63rem;
+letter-spacing: .1em;
+text-transform: uppercase;
+color: rgba(255,255,255,.3);
+white-space: nowrap;
+}
+.footer-trust-dot {
+width: 5px; height: 5px;
+border-radius: 50%;
+background: var(–accent);
+opacity: .6;
+flex-shrink: 0;
+}
+.footer-address {
+font-size: .8rem;
+color: rgba(255,255,255,.3);
+line-height: 1.6;
+margin-top: 20px;
+display: flex; align-items: flex-start; gap: 10px;
+}
+.footer-address svg { flex-shrink: 0; margin-top: 2px; opacity: .4; }
+
+/* ─── CONTACT AUTHORITY BLOCK ────────────────────────────── */
+.contact-authority {
+margin-top: 36px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+background: rgba(10,10,10,.07);
+border-radius: var(–radius-lg);
+overflow: hidden;
+}
+.auth-item {
+background: var(–off-white);
+padding: 20px 22px;
+}
+.auth-item-label {
+font-family: var(–font-mono);
+font-size: .6rem;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 5px;
+display: block;
+}
+.auth-item-val {
+font-size: .83rem;
+font-weight: 500;
+color: var(–black);
+}
+
+/* ─── ABOUT PAGE CERT STRIP ──────────────────────────────── */
+.about-cert-strip {
+margin-top: 44px;
+padding: 28px 32px;
+background: var(–black);
+border-radius: var(–radius-lg);
+}
+.about-cert-strip-label {
+font-family: var(–font-mono);
+font-size: .63rem;
+letter-spacing: .12em;
+text-transform: uppercase;
+color: rgba(255,255,255,.35);
+margin-bottom: 20px;
+display: block;
+}
+.about-cert-pills {
+display: flex; flex-wrap: wrap; gap: 8px;
+}
+.about-cert-pill {
+font-family: var(–font-mono);
+font-size: .62rem;
+letter-spacing: .08em;
+text-transform: uppercase;
+color: rgba(255,255,255,.5);
+background: rgba(255,255,255,.06);
+border: 1px solid rgba(255,255,255,.1);
+padding: 6px 12px;
+border-radius: 4px;
+transition: border-color .2s, color .2s;
+}
+.about-cert-pill:hover {
+border-color: rgba(200,245,62,.4);
+color: var(–accent);
+}
+
+/* ─── R&D / LEARN COMING SOON ────────────────────────────── */
+.coming-soon-page {
+min-height: 80vh;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+text-align: center;
+background: var(–off-white);
+padding: 120px 32px;
+}
+.cs-badge {
+font-family: var(–font-mono);
+font-size: .68rem;
+letter-spacing: .14em;
+text-transform: uppercase;
+color: var(–black);
+background: var(–accent);
+padding: 6px 16px;
+border-radius: 100px;
+margin-bottom: 36px;
+display: inline-block;
+}
+.coming-soon-page h2 { margin-bottom: 18px; }
+.coming-soon-page p { color: var(–muted); max-width: 420px; line-height: 1.8; }
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer {
+background: var(–black);
+padding: 72px 0 36px;
+color: rgba(255,255,255,.4);
+}
+.footer-grid {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr 1fr;
+gap: 60px;
+margin-bottom: 72px;
+}
+.footer-brand {}
+.footer-logo {
+display: flex; align-items: center; gap: 10px;
+margin-bottom: 20px;
+}
+.footer-logo-mark {
+width: 28px; height: 28px;
+background: var(–accent);
+border-radius: 6px;
+display: grid; place-items: center;
+position: relative; overflow: hidden;
+}
+.footer-logo-mark::after {
+content: ‘’;
+position: absolute;
+width: 12px; height: 12px;
+background: var(–black);
+clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+}
+.footer-logo span {
+font-family: var(–font-display);
+font-weight: 700;
+color: var(–white);
+font-size: 1rem;
+letter-spacing: -.03em;
+}
+.footer-desc { font-size: .85rem; line-height: 1.75; max-width: 280px; }
+.footer-col h5 {
+font-family: var(–font-display);
+font-size: .8rem;
+font-weight: 600;
+color: var(–white);
+margin-bottom: 20px;
+letter-spacing: .02em;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-links a {
+color: rgba(255,255,255,.4);
+text-decoration: none;
+font-size: .85rem;
+transition: color .2s;
+cursor: pointer; /* fixed: was cursor:none */
+}
+.footer-links a:hover { color: var(–white); }
+.footer-bottom {
+border-top: 1px solid rgba(255,255,255,.08);
+padding-top: 36px;
+display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: .78rem; }
+.footer-legal { display: flex; gap: 24px; }
+.footer-legal a { font-size: .78rem; color: rgba(255,255,255,.35); text-decoration: none; cursor: pointer; } /* fixed cursor */
+.footer-legal a:hover { color: var(–white); }
+
+/* ─── PAGE SYSTEM ────────────────────────────────────────── */
+.page { display: none; }
+.page.active { display: block; }
+#home-page.active { display: flex; flex-direction: column; }
+
+/* ─── REVEAL ANIMATIONS ──────────────────────────────────── */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity .7s var(–ease-smooth), transform .7s var(–ease-smooth);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+nav { padding: 0 32px; }
+.nav-links { gap: 24px; }
+}
+@media (max-width: 1024px) {
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+.services-grid { grid-template-columns: 1fr; }
+.testimonials-grid { grid-template-columns: 1fr; }
+.cert-groups { grid-template-columns: 1fr; }
+.cert-intro { grid-template-columns: 1fr; gap: 32px; }
+.work-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+.nav-links { display: none; }
+.nav-cta { display: none; }
+nav { padding: 0 24px; }
+.hamburger {
+display: flex; align-items: center; justify-content: center;
+width: 40px; height: 40px;
+background: none;
+border: 1.5px solid rgba(10,10,10,.18);
+border-radius: var(–radius);
+cursor: pointer;
+pointer-events: auto;
+}
+}
+@media (max-width: 768px) {
+.container { padding: 0 20px; }
+.container–wide { padding: 0 20px; }
+.problem-grid,
+.solution-intro,
+.about-grid,
+.contact-grid,
+.trust-grid { grid-template-columns: 1fr; gap: 40px; }
+.solution-steps { grid-template-columns: 1fr; }
+.services-bottom { grid-template-columns: 1fr; }
+.trust-numbers { grid-template-columns: 1fr 1fr; }
+.footer-grid { grid-template-columns: 1fr; gap: 36px; }
+.footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+.footer-legal { justify-content: center; }
+.footer-trust-bar { gap: 14px; }
+.footer-trust-item { font-size: .58rem; }
+.form-row { grid-template-columns: 1fr; }
+.hero-stats { flex-direction: column; gap: 20px; }
+.stat-item {
+border-right: none;
+border-bottom: 1px solid rgba(10,10,10,.08);
+margin-right: 0;
+padding-bottom: 20px;
+padding-right: 0;
+}
+.stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+.cursor-dot, .cursor-ring { display: none !important; }
+body { cursor: auto; }
+a, button, .btn, .nav-logo, .contact-method, .contact-link { cursor: pointer; }
+.standards-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+.standards-label {
+border-right: none; margin-right: 0; padding-right: 0;
+border-bottom: 1px solid rgba(10,10,10,.1);
+padding-bottom: 10px; width: 100%;
+}
+.cert-groups { grid-template-columns: 1fr; }
+.contact-authority { grid-template-columns: 1fr 1fr; }
+.about-cert-pills { gap: 6px; }
+#home { padding-top: 72px; padding-bottom: 60px; }
+.hero-sub { font-size: .95rem; }
+.work-card { padding: 36px 28px; min-height: 280px; }
+.service-card { padding: 36px 28px; }
+.step-card { padding: 32px 28px; }
+.cert-group { padding: 32px 24px; }
+#certifications { padding: 80px 0; }
+#trust { padding: 80px 0; }
+.contact-form-wrap { padding: 36px 24px; }
+.about-team { padding: 36px 28px; }
+}
+@media (max-width: 480px) {
+.trust-numbers { grid-template-columns: 1fr; }
+.contact-authority { grid-template-columns: 1fr; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.9rem; }
+.hero-cta { flex-direction: column; gap: 10px; }
+.hero-cta .btn { width: 100%; justify-content: center; }
+.cta-buttons { flex-direction: column; align-items: center; gap: 10px; }
+.cta-buttons .btn { width: 100%; max-width: 320px; justify-content: center; }
+.footer-trust-bar { flex-direction: column; gap: 10px; align-items: flex-start; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════════ -->
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="logo-mark"></div>
+    Hexora Labs
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+    <li><a href="#" class="coming" onclick="showPage('rnd')">R&amp;D</a></li>
+    <li><a href="#" class="coming" onclick="showPage('learn')">Learn</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a class="btn btn-ghost" href="#" onclick="showPage('contact')" style="padding:10px 20px;font-size:.82rem;">Get a Quote</a>
+    <a class="btn btn-primary" href="https://wa.me/919949591364" target="_blank" style="padding:10px 20px;font-size:.82rem;">
+      Book a Call
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+    </a>
+  </div>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+    <svg id="hamburgerIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <a href="#" onclick="showPage('home');closeMobileMenu()">Home</a>
+  <a href="#" onclick="showPage('services');closeMobileMenu()">Services</a>
+  <a href="#" onclick="showPage('about');closeMobileMenu()">About</a>
+  <a href="#" onclick="showPage('contact');closeMobileMenu()">Contact</a>
+  <a href="#" class="coming-mobile" onclick="showPage('rnd');closeMobileMenu()">R&amp;D</a>
+  <a href="#" class="coming-mobile" onclick="showPage('learn');closeMobileMenu()">Learn</a>
+  <div class="mobile-cta">
+    <a class="btn btn-ghost" href="#" onclick="showPage('contact');closeMobileMenu()">Get a Quote</a>
+    <a class="btn btn-primary" href="https://wa.me/919949591364" target="_blank" onclick="closeMobileMenu()">Book a Call</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════════════════════ -->
+
+<div class="page active" id="home-page">
+
+  <!-- HERO -->
+
+  <section id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-glow"></div>
+    <div class="container">
+      <div class="hero-eyebrow">
+        <div class="hero-pill">
+          <div class="hero-pill-dot"></div>
+          Trusted by 275+ Businesses Across the US &amp; Europe
+        </div>
+      </div>
+      <h1 class="hero-headline">
+        <span class="line"><span>Your business deserves</span></span>
+        <span class="line"><span>a digital presence that <span class="hero-accent-word">works.</span></span></span>
+      </h1>
+      <p class="hero-sub">
+        We modernize businesses through software, cybersecurity, and marketing — so you stop losing ground to competitors who've already made the shift.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">
+          Get a Quote
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://wa.me/919949591364" target="_blank">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Book a Call
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">275+</div>
+          <div class="stat-label">Businesses modernized across<br>the US and Europe</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Integrated disciplines —<br>software, security, marketing</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">Years of engineering and<br>technology experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">US &amp; EU</div>
+          <div class="stat-label">Operating across 5+ countries<br>including UK, Germany, Canada</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item">Software Development</div>
+      <div class="marquee-item">Cybersecurity</div>
+      <div class="marquee-item">Digital Marketing</div>
+      <div class="marquee-item">Business Automation</div>
+      <div class="marquee-item">SaaS Platforms</div>
+      <div class="marquee-item">Vulnerability Assessments</div>
+      <div class="marquee-item">SEO &amp; Paid Ads</div>
+      <div class="marquee-item">Website Development</div>
+      <div class="marquee-item">Secure Architecture</div>
+      <div class="marquee-item">Conversion Optimization</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item">Software Development</div>
+      <div class="marquee-item">Cybersecurity</div>
+      <div class="marquee-item">Digital Marketing</div>
+      <div class="marquee-item">Business Automation</div>
+      <div class="marquee-item">SaaS Platforms</div>
+      <div class="marquee-item">Vulnerability Assessments</div>
+      <div class="marquee-item">SEO &amp; Paid Ads</div>
+      <div class="marquee-item">Website Development</div>
+      <div class="marquee-item">Secure Architecture</div>
+      <div class="marquee-item">Conversion Optimization</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+
+  <section id="problem">
+    <div class="container">
+      <div class="problem-grid">
+        <div class="problem-left reveal">
+          <span class="label" style="color:rgba(255,255,255,.3);margin-bottom:20px;display:block;">The Reality</span>
+          <h2>Most businesses are <em>invisible</em> online — and it's costing them.</h2>
+          <p>An outdated website, weak security, and no real marketing strategy aren't just inconveniences. They're revenue leaking out every single day while better-positioned competitors move in.</p>
+        </div>
+        <div class="problem-items reveal reveal-delay-2">
+          <div class="problem-item">
+            <span class="problem-num">01</span>
+            <div>
+              <h4>Your website isn't converting</h4>
+              <p>Visitors land, look, and leave. An outdated design and no clear journey means you're paying for traffic that never turns into business.</p>
+            </div>
+          </div>
+          <div class="problem-item">
+            <span class="problem-num">02</span>
+            <div>
+              <h4>Your data isn't protected</h4>
+              <p>Small businesses are increasingly targeted by cyberattacks. Without proper security architecture, one breach can erase years of work.</p>
+            </div>
+          </div>
+          <div class="problem-item">
+            <span class="problem-num">03</span>
+            <div>
+              <h4>You're invisible where buyers search</h4>
+              <p>If your competitors rank above you on Google, they're capturing demand that should be yours. Organic reach doesn't happen by accident.</p>
+            </div>
+          </div>
+          <div class="problem-item">
+            <span class="problem-num">04</span>
+            <div>
+              <h4>Manual work is slowing you down</h4>
+              <p>Processes that should be automated are eating your team's time and introducing errors. The right software pays for itself fast.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+
+  <section id="solution">
+    <div class="container">
+      <div class="solution-intro">
+        <div class="reveal">
+          <span class="label">How We Work</span>
+          <h2>One partner. Three disciplines. Results that compound.</h2>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p style="color:var(--muted);line-height:1.8;">We don't hand you a cookie-cutter package. We assess your business, identify where you're losing ground, and build an integrated solution across software, security, and marketing — so every piece reinforces the next.</p>
+          <a class="btn btn-primary" href="#" onclick="showPage('services')" style="margin-top:28px;">
+            See Our Services
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="solution-steps">
+        <div class="step-card reveal">
+          <div class="step-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" color="#c8f53e"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <span class="step-num">Step 01</span>
+          <h3>Diagnose</h3>
+          <p>We audit your current digital infrastructure — website, security posture, and marketing performance — to surface exactly where the gaps are.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" color="#c8f53e"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <span class="step-num">Step 02</span>
+          <h3>Build</h3>
+          <p>We design and develop tailored solutions — from custom software and secure architecture to campaigns built specifically around your market.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" color="#c8f53e"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <span class="step-num">Step 03</span>
+          <h3>Scale</h3>
+          <p>With the foundation in place, we optimize continuously — improving performance, expanding reach, and keeping your systems ahead of threats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+
+  <section id="services-preview" style="padding:120px 0;background:var(--white);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">What We Do</span>
+        <h2>Built for businesses that take growth seriously.</h2>
+        <p>Three integrated capabilities delivered as one unified strategy — not fragmented vendors, not one-size-fits-all solutions.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <div class="service-tag">01 — Software</div>
+          <h3>Software Development</h3>
+          <p>From custom web applications to business automation tools, we build software that works exactly the way your business needs — and scales as you do.</p>
+          <ul class="service-list">
+            <li>Custom web applications</li>
+            <li>SaaS platform development</li>
+            <li>Business process automation</li>
+            <li>Website design & development</li>
+          </ul>
+          <a class="service-link" href="#" onclick="showPage('services')">
+            Learn more
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="service-card">
+          <div class="service-tag">02 — Security</div>
+          <h3>Cybersecurity</h3>
+          <p>We harden your infrastructure against modern threats — identifying vulnerabilities before they're exploited and building systems that protect your business and your clients.</p>
+          <ul class="service-list">
+            <li>Infrastructure security audits</li>
+            <li>Vulnerability assessments</li>
+            <li>Data protection & compliance</li>
+            <li>Secure architecture design</li>
+          </ul>
+          <a class="service-link" href="#" onclick="showPage('services')">
+            Learn more
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="service-card">
+          <div class="service-tag">03 — Growth</div>
+          <h3>Marketing & Growth</h3>
+          <p>Visibility without conversion is wasted spend. We build marketing strategies that drive qualified traffic, capture intent, and turn attention into revenue.</p>
+          <ul class="service-list">
+            <li>Search engine optimization</li>
+            <li>Paid media management</li>
+            <li>Conversion rate optimization</li>
+            <li>Digital presence strategy</li>
+          </ul>
+          <a class="service-link" href="#" onclick="showPage('services')">
+            Learn more
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+
+  <section id="trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-numbers reveal">
+          <div class="trust-num-card">
+            <div class="trust-big">275+</div>
+            <div class="trust-desc">Businesses modernized across the US, UK, Canada, Germany, and Europe</div>
+          </div>
+          <div class="trust-num-card">
+            <div class="trust-big">8+</div>
+            <div class="trust-desc">Years of engineering and technology leadership across software and AI</div>
+          </div>
+          <div class="trust-num-card">
+            <div class="trust-big">3+</div>
+            <div class="trust-desc">Years in applied AI research and intelligent systems development</div>
+          </div>
+          <div class="trust-num-card">
+            <div class="trust-big">10+</div>
+            <div class="trust-desc">Industry-recognized certifications across engineering, security, and growth</div>
+          </div>
+        </div>
+        <div class="trust-right reveal reveal-delay-2">
+          <span class="label">Why Hexora</span>
+          <h2>Credentials you can verify. Standards you can feel.</h2>
+          <p>We've worked with retail businesses, professional services firms, healthcare operators, and SaaS companies — across the US, Canada, UK, and Germany. Each engagement is different. The standard we hold ourselves to isn't.</p>
+          <p>Our team holds certifications from Google, Microsoft, AWS, EC-Council, and CompTIA. We operate with SOC 2 awareness and GDPR compliance built into every engagement — not bolted on at the end.</p>
+          <p>When you work with Hexora Labs, you're not getting a junior team running generic playbooks. You're getting senior-level practitioners with the technical credentials and domain depth to actually execute.</p>
+          <div class="trust-badges">
+            <span class="badge">USA</span>
+            <span class="badge">Canada</span>
+            <span class="badge">United Kingdom</span>
+            <span class="badge">Germany</span>
+            <span class="badge">Europe</span>
+          </div>
+          <div class="trust-commitment">
+            <p><strong>Our commitment:</strong> Every client engagement — regardless of size — is held to enterprise-grade standards of security, delivery, and communication. That's not a policy. It's how we operate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARDS STRIP -->
+
+  <div class="standards-strip">
+    <div class="container">
+      <div class="standards-inner">
+        <span class="standards-label">Built on industry standards</span>
+        <div class="standards-pills">
+          <span class="std-pill">Google Certified</span>
+          <span class="std-pill">Microsoft Azure</span>
+          <span class="std-pill">AWS Solutions Architect</span>
+          <span class="std-pill">EC-Council</span>
+          <span class="std-pill">CompTIA Security+</span>
+          <span class="std-pill">SOC 2 Aware</span>
+          <span class="std-pill">GDPR Compliant</span>
+          <span class="std-pill">HubSpot Certified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Client Feedback</span>
+        <h2>What our clients actually say.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Hexora built our customer portal in a fraction of the time we expected. It's robust, looks exceptional, and our clients constantly compliment it. Worth every dollar."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <div class="author-name">Michael R.</div>
+              <div class="author-role">CEO, Retail Operations Firm — Texas, USA</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Their security audit uncovered vulnerabilities our previous IT team completely missed. Within weeks, our infrastructure was properly hardened. I sleep better now."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">SP</div>
+            <div>
+              <div class="author-name">Sarah P.</div>
+              <div class="author-role">Director of Operations — London, UK</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars">★★★★★</div>
+          <blockquote>"Our organic traffic doubled in five months. The team understood our market, built a content and SEO strategy that made sense, and delivered measurable results."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">TM</div>
+            <div>
+              <div class="author-name">Thomas M.</div>
+              <div class="author-role">Founder, Professional Services — Berlin, Germany</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & STANDARDS -->
+
+  <section id="certifications">
+    <div class="container">
+      <div class="cert-intro reveal">
+        <div>
+          <span class="label" style="color:rgba(255,255,255,.3);margin-bottom:20px;display:block;">Credentials &amp; Standards</span>
+          <h2>Built on <em>verified expertise.</em><br>Not assumptions.</h2>
+        </div>
+        <div>
+          <p>Every discipline we operate in is backed by recognized certifications. We don't ask you to take our word for it — our standards are industry-verified and our processes are aligned with frameworks that enterprise organizations rely on globally.</p>
+          <p style="margin-top:16px;">This is what it means to work with a team that has earned its position — not marketed its way into it.</p>
+        </div>
+      </div>
+      <div class="cert-groups reveal">
+        <div class="cert-group">
+          <div class="cert-group-label">Engineering &amp; Cloud</div>
+          <h4>Software &amp; Infrastructure</h4>
+          <ul class="cert-list">
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">Google Developers Certification</strong>
+                Validated proficiency in Google Cloud architecture and application development
+              </div>
+            </li>
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">Microsoft Azure Developer Associate</strong>
+                Microsoft-certified expertise in cloud-based solutions and Azure services
+              </div>
+            </li>
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">AWS Solutions Architect</strong>
+                Amazon-certified architecture design for scalable, resilient cloud infrastructure
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="cert-group">
+          <div class="cert-group-label">Security &amp; Compliance</div>
+          <h4>Cybersecurity Standards</h4>
+          <ul class="cert-list">
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">EC-Council Certified</strong>
+                Ethical hacking and offensive security methodologies aligned with global standards
+              </div>
+            </li>
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">CompTIA Security+</strong>
+                Foundational security certification recognized by the US Department of Defense
+              </div>
+            </li>
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">SOC 2 &amp; GDPR Aware</strong>
+                Operations aligned with SOC 2 principles and full GDPR data compliance practices
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="cert-group">
+          <div class="cert-group-label">Marketing &amp; Growth</div>
+          <h4>Digital &amp; Analytics</h4>
+          <ul class="cert-list">
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">Google Ads Certification</strong>
+                Certified proficiency in paid search, display, and performance campaigns
+              </div>
+            </li>
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">Google Analytics Certification</strong>
+                Data analytics and measurement frameworks for digital performance tracking
+              </div>
+            </li>
+            <li>
+              <div class="cert-check"></div>
+              <div>
+                <strong style="color:rgba(255,255,255,.8);font-weight:500;display:block;margin-bottom:2px;">HubSpot Certification</strong>
+                Inbound methodology, CRM operations, and growth-focused marketing systems
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="cert-note reveal reveal-delay-1">
+        <div class="cert-note-icon">
+          <svg width="16" height="16" fill="none" stroke="#c8f53e" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <p>Our certifications represent the <strong>minimum standard</strong> we hold ourselves to — not the ceiling. For every client engagement, we apply the most current security, development, and compliance practices available. Certifications tell you we've passed the tests. Our work tells you the rest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES / WORK -->
+
+  <section id="work">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Selected Work</span>
+        <h2>A few examples of what we've built.</h2>
+        <p>Client names are confidential unless otherwise agreed. These are representative engagements across our three practice areas.</p>
+      </div>
+      <div class="work-grid">
+        <div class="work-card reveal">
+          <div class="work-card-img">SW</div>
+          <div class="work-tag">Software Development — US Retail</div>
+          <h3>Custom Inventory & Order Management Platform</h3>
+          <p>Built a full-stack internal platform replacing a patchwork of spreadsheets and manual processes. Reduced order processing time by 68% within 30 days of launch.</p>
+          <div class="work-result"><div class="result-dot"></div>68% faster order processing</div>
+        </div>
+        <div class="work-card reveal reveal-delay-1">
+          <div class="work-card-img">SC</div>
+          <div class="work-tag">Cybersecurity — UK Healthcare</div>
+          <h3>Infrastructure Security Overhaul & Compliance</h3>
+          <p>Conducted a comprehensive vulnerability assessment and rebuilt the client's network architecture to meet GDPR and data protection standards. Zero incidents post-implementation.</p>
+          <div class="work-result"><div class="result-dot"></div>Full GDPR compliance achieved</div>
+        </div>
+        <div class="work-card reveal reveal-delay-2">
+          <div class="work-card-img">MG</div>
+          <div class="work-tag">Marketing & Growth — Canadian SMB</div>
+          <h3>SEO & Paid Acquisition for Local Services Firm</h3>
+          <p>Built a multi-channel digital presence strategy including local SEO, Google Ads, and landing page optimization. Revenue from online channels grew 3.2× over 6 months.</p>
+          <div class="work-result"><div class="result-dot"></div>3.2× revenue from digital channels</div>
+        </div>
+        <div class="work-card reveal reveal-delay-3">
+          <div class="work-card-img">SA</div>
+          <div class="work-tag">Software + Marketing — European SaaS</div>
+          <h3>SaaS Platform Build & Go-to-Market Strategy</h3>
+          <p>Took a product from concept to launch — handling both the engineering and the market entry strategy, including positioning, landing page, and initial user acquisition.</p>
+          <div class="work-result"><div class="result-dot"></div>Launched in 14 weeks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+
+  <section id="cta-final">
+    <div class="cta-glow"></div>
+    <div class="container" style="position:relative;">
+      <span class="label" style="color:rgba(255,255,255,.3);margin-bottom:20px;display:block;">Ready When You Are</span>
+      <h2 class="reveal">Let's build something that<br>actually moves your business forward.</h2>
+      <p class="reveal reveal-delay-1">No pressure. No jargon. Just a focused conversation about where you are and where you want to go.</p>
+      <div class="cta-buttons reveal reveal-delay-2">
+        <a class="btn btn-white" href="#" onclick="showPage('contact')">
+          Get a Free Quote
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="btn" href="https://wa.me/919949591364" target="_blank" style="background:rgba(255,255,255,.08);color:var(--white);border:1.5px solid rgba(255,255,255,.15);">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home-page -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     SERVICES PAGE
+════════════════════════════════════════════════════════════ -->
+
+<div class="page" id="services-page">
+  <div style="height:72px;"></div>
+
+  <!-- Page Hero -->
+
+  <section style="padding:100px 0 72px;background:var(--off-white);border-bottom:1px solid rgba(10,10,10,.08);">
+    <div class="container">
+      <span class="label" style="margin-bottom:20px;display:block;">Our Services</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,4.5rem);max-width:700px;letter-spacing:-.03em;">Three disciplines. One integrated engagement.</h1>
+      <p style="color:var(--muted);max-width:500px;margin-top:24px;line-height:1.8;font-size:1rem;">Everything we do is built around a simple idea: your software, security, and marketing should reinforce each other — not exist in separate silos with separate vendors.</p>
+    </div>
+  </section>
+
+  <!-- Full Services -->
+
+  <section style="padding:80px 0;background:var(--white);">
+    <div class="container">
+
+```
+  <!-- Software -->
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:80px;padding:80px 0;border-bottom:1px solid rgba(10,10,10,.08);align-items:start;" class="reveal">
+    <div>
+      <span class="label" style="margin-bottom:16px;display:block;">01 — Software</span>
+      <h2 style="font-size:2.4rem;">Software Development</h2>
+      <p style="color:var(--muted);margin-top:18px;line-height:1.8;">Software shouldn't be a bottleneck. We build systems that fit your business — not the other way around.</p>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(10,10,10,.07);border-radius:var(--radius-lg);overflow:hidden;">
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Custom Web Applications</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Full-stack applications built to your exact specification — from customer portals to internal tools and everything in between.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">SaaS Platforms</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">We design, architect, and build SaaS products that are scalable, maintainable, and built for real user adoption from day one.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Business Automation</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">We map your existing workflows, identify manual bottlenecks, and build automation that frees your team to focus on what matters.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Website Development</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">High-performance, conversion-focused websites that represent your brand accurately and turn visitors into leads.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cybersecurity -->
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:80px;padding:80px 0;border-bottom:1px solid rgba(10,10,10,.08);align-items:start;" class="reveal">
+    <div>
+      <span class="label" style="margin-bottom:16px;display:block;">02 — Security</span>
+      <h2 style="font-size:2.4rem;">Cybersecurity</h2>
+      <p style="color:var(--muted);margin-top:18px;line-height:1.8;">A breach isn't an if. It's a when — unless the right architecture is in place. We make sure it is.</p>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(10,10,10,.07);border-radius:var(--radius-lg);overflow:hidden;">
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Infrastructure Security</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">End-to-end review and hardening of your servers, networks, cloud environments, and access controls.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Vulnerability Assessments</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Systematic identification and prioritization of security gaps before attackers find them first.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Data Protection</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Encryption, access management, and data governance practices that protect your business and meet compliance requirements.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Secure Architecture</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Security built into systems from the ground up — not bolted on after the fact. Zero-trust design principles applied throughout.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketing -->
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:80px;padding:80px 0;align-items:start;" class="reveal">
+    <div>
+      <span class="label" style="margin-bottom:16px;display:block;">03 — Growth</span>
+      <h2 style="font-size:2.4rem;">Marketing & Growth</h2>
+      <p style="color:var(--muted);margin-top:18px;line-height:1.8;">Traffic without strategy is just noise. We build systems that attract the right people and convert them.</p>
+    </div>
+    <div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(10,10,10,.07);border-radius:var(--radius-lg);overflow:hidden;">
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Search Engine Optimization</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Technical SEO, content strategy, and link authority — built for sustained organic growth in competitive markets.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Paid Advertising</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Google, Meta, and LinkedIn campaigns managed for efficiency and return — not just impressions and clicks.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Conversion Optimization</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Landing page architecture, A/B testing, and user journey analysis to maximize what your existing traffic produces.</p>
+        </div>
+        <div class="step-card">
+          <h4 style="font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:10px;">Digital Presence Strategy</h4>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">A cohesive brand and visibility strategy across channels — so your business shows up consistently where your clients are looking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </section>
+
+  <!-- Services Cert Strip -->
+
+  <section style="padding:60px 0;background:var(--off-white);border-top:1px solid rgba(10,10,10,.08);">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:center;" class="reveal">
+        <div>
+          <span class="label" style="margin-bottom:14px;display:block;">Standards We Work To</span>
+          <h3 style="font-size:1.5rem;letter-spacing:-.025em;">Certified across every discipline we offer.</h3>
+          <p style="color:var(--muted);margin-top:14px;font-size:.9rem;line-height:1.75;">Our work is grounded in industry-recognized certifications — not opinion. Every service we deliver is aligned with the standards that established companies expect and enterprise clients require.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(10,10,10,.07);border-radius:var(--radius-lg);overflow:hidden;">
+          <div style="background:var(--white);padding:24px 22px;">
+            <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Engineering</div>
+            <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">Google Developers · Microsoft Azure Developer · AWS Solutions Architect</div>
+          </div>
+          <div style="background:var(--white);padding:24px 22px;">
+            <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Security</div>
+            <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">EC-Council · CompTIA Security+ · SOC 2 Aware · GDPR Compliant</div>
+          </div>
+          <div style="background:var(--white);padding:24px 22px;">
+            <div style="font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Marketing</div>
+            <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">Google Ads · Google Analytics · HubSpot Inbound Certification</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+
+  <section id="cta-final" style="padding:100px 0;">
+    <div class="cta-glow"></div>
+    <div class="container" style="text-align:center;position:relative;">
+      <h2 style="color:var(--white);margin-bottom:16px;">Ready to get started?</h2>
+      <p style="color:rgba(255,255,255,.45);margin-bottom:40px;">Tell us about your business and we'll propose a tailored engagement.</p>
+      <a class="btn btn-white" href="#" onclick="showPage('contact')">
+        Get a Free Quote
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </section>
+
+</div><!-- /services-page -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT PAGE
+════════════════════════════════════════════════════════════ -->
+
+<div class="page" id="about-page">
+  <div style="height:72px;"></div>
+
+  <section style="padding:100px 0 72px;background:var(--off-white);border-bottom:1px solid rgba(10,10,10,.08);">
+    <div class="container">
+      <span class="label" style="margin-bottom:20px;display:block;">About Hexora Labs</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,4.5rem);max-width:680px;letter-spacing:-.03em;">A serious agency, built to deliver serious results.</h1>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="about-team">
+            <span class="team-label">Point of Contact — US &amp; International</span>
+            <div class="team-member">
+              <div class="team-name">Sana John Evangelist</div>
+              <span class="team-role">Customer Relationship & Consultant</span>
+              <p class="team-bio">With 8 years in software engineering and 3+ years in AI research, Sana brings a rare combination of deep technical expertise and strategic business thinking. He holds certifications across cloud architecture, cybersecurity, and digital growth — and works directly with every client, without handoffs or account management layers.</p>
+              <div class="team-contact">
+                <a class="contact-link" href="tel:+919949591364">
+                  <div class="contact-link-icon">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                  </div>
+                  +91 9949 591 364
+                </a>
+                <a class="contact-link" href="mailto:sanajohnevangelist@gmail.com">
+                  <div class="contact-link-icon">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  sanajohnevangelist@gmail.com
+                </a>
+                <a class="contact-link" href="https://wa.me/919949591364" target="_blank">
+                  <div class="contact-link-icon">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                  </div>
+                  WhatsApp — Fastest Response
+                </a>
+              </div>
+            </div>
+            <div class="about-cert-strip">
+              <span class="about-cert-strip-label">Certifications held</span>
+              <div class="about-cert-pills">
+                <span class="about-cert-pill">Google Developers</span>
+                <span class="about-cert-pill">Microsoft Azure</span>
+                <span class="about-cert-pill">AWS Solutions Architect</span>
+                <span class="about-cert-pill">EC-Council</span>
+                <span class="about-cert-pill">CompTIA Security+</span>
+                <span class="about-cert-pill">Google Ads</span>
+                <span class="about-cert-pill">Google Analytics</span>
+                <span class="about-cert-pill">HubSpot</span>
+                <span class="about-cert-pill">SOC 2 Aware</span>
+                <span class="about-cert-pill">GDPR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+```
+    <div class="about-right reveal reveal-delay-1">
+      <span class="label" style="margin-bottom:20px;display:block;">Our Philosophy</span>
+      <h2>We don't work with everyone. We work well with the right people.</h2>
+      <p>Hexora Labs was built on a simple premise: most businesses are underserved by their digital partners. They get generic strategies, bloated retainers, and results that are difficult to attribute.</p>
+      <p>We operate differently. Our team holds recognized certifications across cloud engineering, cybersecurity, and digital growth — and we apply those standards to every engagement, regardless of project size. Enterprise-grade thinking isn't reserved for enterprise budgets here.</p>
+      <p>Our operations are aligned with SOC 2 principles and GDPR requirements. Our security work is informed by EC-Council and CompTIA methodologies. Our marketing decisions are grounded in verified data — not instinct or trend-chasing.</p>
+      <p>We focus on businesses in the US, Canada, UK, and Europe that are ready to grow — not just interested in it. If you're looking for someone to maintain the status quo, we're probably not the right fit.</p>
+
+      <div class="about-values">
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Verified standards, always</h4>
+            <p>Every practice we apply is grounded in industry-recognized methodology — from secure architecture to campaign measurement. No guessing.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Results, not activity</h4>
+            <p>We measure our work by business outcomes — not hours logged or reports sent. If it doesn't move the needle, we don't do it.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Senior-level thinking, always</h4>
+            <p>Every client gets direct access to certified practitioners. There are no juniors running your account unsupervised.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-dot"></div>
+          <div>
+            <h4>Long-term infrastructure thinking</h4>
+            <p>We build systems that compound in value over time — software that scales, security that holds, marketing that grows in authority.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+
+</div><!-- /about-page -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT PAGE
+════════════════════════════════════════════════════════════ -->
+
+<div class="page" id="contact-page">
+  <div style="height:72px;"></div>
+
+  <section style="padding:80px 0 0;background:var(--off-white);border-bottom:1px solid rgba(10,10,10,.08);">
+    <div class="container">
+      <span class="label" style="margin-bottom:20px;display:block;">Contact</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,4.5rem);max-width:680px;letter-spacing:-.03em;padding-bottom:48px;">Let's talk about<br>your business.</h1>
+      <div style="display:flex;align-items:center;gap:32px;padding-bottom:48px;border-top:1px solid rgba(10,10,10,.08);padding-top:28px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          214 Maplewood Drive, Suite 102, Hagerstown, MD 21740
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Response within 24 hours
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          No obligation. No pressure.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="label" style="margin-bottom:20px;display:block;">Get in Touch</span>
+          <h2 style="font-size:2rem;margin-bottom:16px;">We respond<br>within 24 hours.</h2>
+          <p>Reach out directly — there's no sales funnel here. You'll speak with Sana directly, and we'll figure out together whether we're a good fit for what you need.</p>
+          <div class="contact-methods" style="margin-top:0;">
+            <a class="contact-method" href="tel:+919949591364">
+              <div class="method-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="method-label">Call us</div>
+                <div class="method-value">+91 9949 591 364</div>
+              </div>
+            </a>
+            <a class="contact-method" href="mailto:sanajohnevangelist@gmail.com">
+              <div class="method-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="method-label">Email us</div>
+                <div class="method-value">sanajohnevangelist@gmail.com</div>
+              </div>
+            </a>
+            <a class="contact-method" href="https://wa.me/919949591364" target="_blank">
+              <div class="method-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="method-label">WhatsApp — fastest response</div>
+                <div class="method-value">Message us directly</div>
+              </div>
+            </a>
+            <div class="contact-method" style="pointer-events:none;opacity:.85;">
+              <div class="method-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="method-label">US Office</div>
+                <div class="method-value" style="font-size:.83rem;line-height:1.5;">214 Maplewood Drive, Suite 102<br>Hagerstown, MD 21740</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:28px;padding:24px;background:var(--off-white);border-radius:var(--radius-lg);">
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.75;margin-bottom:14px;"><strong style="color:var(--black);font-weight:500;">Sana John Evangelist</strong><br>Customer Relationship & Consultant<br>8 years in software engineering · 3+ years in AI research</p>
+            <div class="contact-authority">
+              <div class="auth-item">
+                <span class="auth-item-label">Cloud Certs</span>
+                <div class="auth-item-val">Google · Azure · AWS</div>
+              </div>
+              <div class="auth-item">
+                <span class="auth-item-label">Security</span>
+                <div class="auth-item-val">EC-Council · CompTIA</div>
+              </div>
+              <div class="auth-item">
+                <span class="auth-item-label">Compliance</span>
+                <div class="auth-item-val">SOC 2 · GDPR</div>
+              </div>
+              <div class="auth-item">
+                <span class="auth-item-label">Marketing</span>
+                <div class="auth-item-val">Google · HubSpot</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+```
+    <div class="contact-form-wrap reveal reveal-delay-1">
+      <div class="form-title">Get a Free Quote</div>
+      <div class="form-sub">Tell us a little about your project and we'll get back to you within 24 hours.</div>
+      <form onsubmit="handleFormSubmit(event)" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" placeholder="John" autocomplete="given-name" />
+        </div>
+        <div>
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" placeholder="Smith" autocomplete="family-name" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Business Email</label>
+        <input id="email" name="email" type="email" placeholder="john@company.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="company">Company / Business Name</label>
+        <input id="company" name="company" type="text" placeholder="Acme Inc." autocomplete="organization" />
+      </div>
+      <div class="form-group">
+        <label for="country">Country</label>
+        <select id="country" name="country">
+          <option value="">Select your country</option>
+          <option>United States</option>
+          <option>Canada</option>
+          <option>United Kingdom</option>
+          <option>Germany</option>
+          <option>Other (Europe)</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="service">Service(s) Interested In</label>
+        <select id="service" name="service">
+          <option value="">Select primary interest</option>
+          <option>Software Development</option>
+          <option>Cybersecurity</option>
+          <option>Marketing &amp; Growth</option>
+          <option>Website Development</option>
+          <option>Multiple / Not Sure Yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Tell us about your project</label>
+        <textarea id="message" name="message" placeholder="What are you trying to achieve? What challenges are you facing? Any relevant context helps."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit-btn" style="width:100%;justify-content:center;">
+        Send Message
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </button>
+      </form>
+      <p class="form-note">No spam. No automatic follow-up sequences. Just a real reply from a real person.</p>
+    </div>
+  </div>
+</div>
+```
+
+  </section>
+</div><!-- /contact-page -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     R&D PAGE
+════════════════════════════════════════════════════════════ -->
+
+<div class="page" id="rnd-page">
+  <div style="height:72px;"></div>
+  <div class="coming-soon-page">
+    <div class="hero-bg-grid" style="opacity:.4;"></div>
+    <span class="cs-badge">Coming Soon</span>
+    <h2 style="position:relative;">Hexora R&amp;D</h2>
+    <p style="position:relative;">We're building something at the intersection of applied AI, secure systems, and emerging technology. Our research division will publish findings, tools, and frameworks for the broader community.</p>
+    <div style="margin-top:36px;display:flex;gap:12px;justify-content:center;">
+      <a class="btn btn-primary" href="mailto:sanajohnevangelist@gmail.com">
+        Get Notified
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LEARN PAGE
+════════════════════════════════════════════════════════════ -->
+
+<div class="page" id="learn-page">
+  <div style="height:72px;"></div>
+  <div class="coming-soon-page">
+    <div class="hero-bg-grid" style="opacity:.4;"></div>
+    <span class="cs-badge">Coming Soon</span>
+    <h2 style="position:relative;">Hexora Learn</h2>
+    <p style="position:relative;">A training platform for business owners, operators, and teams — covering software fundamentals, cybersecurity practices, and digital growth strategies. No fluff. Practical knowledge you can use.</p>
+    <div style="margin-top:36px;display:flex;gap:12px;justify-content:center;">
+      <a class="btn btn-primary" href="mailto:sanajohnevangelist@gmail.com">
+        Get Early Access
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER (shown on all pages)
+════════════════════════════════════════════════════════════ -->
+
+<footer id="site-footer">
+  <div class="container">
+    <!-- TRUST BAR -->
+    <div class="footer-trust-bar">
+      <div class="footer-trust-item"><div class="footer-trust-dot"></div>Trusted by 275+ Businesses</div>
+      <div class="footer-trust-item"><div class="footer-trust-dot"></div>Google · Microsoft Azure · AWS Certified</div>
+      <div class="footer-trust-item"><div class="footer-trust-dot"></div>EC-Council · CompTIA Security+</div>
+      <div class="footer-trust-item"><div class="footer-trust-dot"></div>SOC 2 Aware · GDPR Compliant</div>
+      <div class="footer-trust-item"><div class="footer-trust-dot"></div>US &amp; European Operations</div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-mark"></div>
+          <span>Hexora Labs LLC</span>
+        </div>
+        <p class="footer-desc">We modernize businesses and increase their digital presence through software, security, and marketing. Trusted by 275+ businesses across the US and Europe.</p>
+        <div class="footer-address">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>214 Maplewood Drive, Suite 102<br>Hagerstown, MD 21740 — US Office</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('services')">Software Development</a></li>
+          <li><a href="#" onclick="showPage('services')">Cybersecurity</a></li>
+          <li><a href="#" onclick="showPage('services')">Marketing & Growth</a></li>
+          <li><a href="#" onclick="showPage('services')">Website Development</a></li>
+          <li><a href="#" onclick="showPage('services')">Maintenance & Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="#" onclick="showPage('rnd')">R&D (Coming Soon)</a></li>
+          <li><a href="#" onclick="showPage('learn')">Learn (Coming Soon)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul class="footer-links">
+          <li><a href="tel:+919949591364">+91 9949 591 364</a></li>
+          <li><a href="mailto:sanajohnevangelist@gmail.com">sanajohnevangelist@gmail.com</a></li>
+          <li><a href="https://wa.me/919949591364" target="_blank">WhatsApp</a></li>
+        </ul>
+        <div style="margin-top:28px;display:flex;gap:10px;">
+          <a href="https://wa.me/919949591364" target="_blank" style="width:36px;height:36px;border:1px solid rgba(255,255,255,.15);border-radius:8px;display:grid;place-items:center;color:rgba(255,255,255,.4);text-decoration:none;cursor:none;transition:border-color .2s,color .2s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.4)'">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </a>
+          <a href="mailto:sanajohnevangelist@gmail.com" style="width:36px;height:36px;border:1px solid rgba(255,255,255,.15);border-radius:8px;display:grid;place-items:center;color:rgba(255,255,255,.4);text-decoration:none;cursor:none;transition:border-color .2s,color .2s;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.4)'">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Hexora Labs LLC. All rights reserved. · Hagerstown, MD, USA</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════════════════ -->
+
+<script>
+'use strict';
+
+/* ── CUSTOM CURSOR (desktop only) ──────────────────────────── */
+const dot  = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+if (!isTouchDevice && dot && ring) {
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animateCursor() {
+    dot.style.left  = mx + 'px';
+    dot.style.top   = my + 'px';
+    rx += (mx - rx) * .14;
+    ry += (my - ry) * .14;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  })();
+
+  document.addEventListener('mouseover', e => {
+    const t = e.target.closest('a, button, .work-card, .service-card, .step-card, .btn, .contact-method');
+    if (t) { dot.classList.add('hover'); ring.classList.add('hover'); }
+    else   { dot.classList.remove('hover'); ring.classList.remove('hover'); }
+  });
+} else {
+  if (dot)  dot.style.display  = 'none';
+  if (ring) ring.style.display = 'none';
+}
+
+/* ── NAV SCROLL EFFECT ──────────────────────────────────────── */
+const nav = document.getElementById('mainNav');
+function handleNavScroll() {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+}
+window.addEventListener('scroll', handleNavScroll, { passive: true });
+handleNavScroll(); // run once on load
+
+/* ── HAMBURGER / MOBILE MENU ────────────────────────────────── */
+const hamburgerBtn  = document.getElementById('hamburgerBtn');
+const hamburgerIcon = document.getElementById('hamburgerIcon');
+const mobileMenu    = document.getElementById('mobileMenu');
+
+const iconOpen  = '<path d="M3 6h18M3 12h18M3 18h18"/>';
+const iconClose = '<path d="M18 6L6 18M6 6l12 12"/>';
+
+function openMobileMenu() {
+  mobileMenu.classList.add('open');
+  hamburgerIcon.innerHTML = iconClose;
+  hamburgerBtn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  hamburgerIcon.innerHTML = iconOpen;
+  hamburgerBtn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+function toggleMobileMenu() {
+  mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+}
+
+if (hamburgerBtn) hamburgerBtn.addEventListener('click', toggleMobileMenu);
+
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!nav.contains(e.target) && !mobileMenu.contains(e.target)) {
+    closeMobileMenu();
+  }
+});
+
+// Close on Escape
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMobileMenu();
+});
+
+/* ── PAGE SYSTEM ───────────────────────────────────────────── */
+const pageMap = {
+  home:     'home-page',
+  services: 'services-page',
+  about:    'about-page',
+  contact:  'contact-page',
+  rnd:      'rnd-page',
+  learn:    'learn-page',
+};
+
+function showPage(key) {
+  // hide all
+  Object.values(pageMap).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+
+  const target = document.getElementById(pageMap[key]);
+  if (!target) return;
+
+  target.classList.add('active');
+
+  // scroll to top — instant then smooth feels better on SPA
+  window.scrollTo(0, 0);
+
+  // re-run reveal after brief paint delay
+  setTimeout(initReveal, 80);
+  setTimeout(animateCounters, 80);
+
+  // update active nav link
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => {
+    a.style.opacity = '.65';
+    a.style.fontWeight = '400';
+  });
+
+  // prevent default on links to stop page jump
+  return false;
+}
+
+/* ── REVEAL ON SCROLL ───────────────────────────────────────── */
+function initReveal() {
+  const reveals = document.querySelectorAll('.reveal:not(.visible)');
+  if (!reveals.length) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => obs.observe(el));
+}
+initReveal();
+
+/* ── COUNTER ANIMATION ──────────────────────────────────────── */
+function animateCounters() {
+  document.querySelectorAll('.stat-number, .trust-big').forEach(el => {
+    if (el.dataset.animated === '1') return;
+
+    const rawText = el.textContent.trim();
+    const num = parseFloat(rawText.replace(/[^0-9.]/g, ''));
+    if (!num) return;
+
+    el.dataset.animated = '1';
+    const suffix  = rawText.replace(/[0-9.]/g, '').trim();
+    const isFloat = num < 10 && rawText.includes('.');
+
+    let startTime = null;
+    const dur = 1000;
+
+    const step = ts => {
+      if (!startTime) startTime = ts;
+      const p    = Math.min((ts - startTime) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val  = isFloat ? (num * ease).toFixed(1) : Math.round(num * ease);
+      el.textContent = val + (suffix ? suffix : '');
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = rawText; // snap to exact final value
+    };
+
+    const obs = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        requestAnimationFrame(step);
+        obs.disconnect();
+      }
+    }, { threshold: 0.5 });
+    obs.observe(el);
+  });
+}
+animateCounters();
+
+/* ── FORM VALIDATION & SUBMIT ───────────────────────────────── */
+function handleFormSubmit(e) {
+  if (e) e.preventDefault();
+
+  const form   = document.querySelector('.contact-form-wrap');
+  const btn    = form.querySelector('.form-submit-btn');
+  const fields = {
+    firstName: form.querySelector('[name="firstName"]'),
+    lastName:  form.querySelector('[name="lastName"]'),
+    email:     form.querySelector('[name="email"]'),
+    company:   form.querySelector('[name="company"]'),
+    message:   form.querySelector('[name="message"]'),
+  };
+
+  // clear previous errors
+  form.querySelectorAll('.field-error').forEach(el => el.remove());
+  form.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+
+  let valid = true;
+
+  function showError(input, msg) {
+    if (!input) return;
+    input.classList.add('input-error');
+    const err = document.createElement('span');
+    err.className = 'field-error';
+    err.textContent = msg;
+    input.parentNode.appendChild(err);
+    valid = false;
+  }
+
+  if (!fields.firstName || !fields.firstName.value.trim()) showError(fields.firstName, 'First name is required.');
+  if (!fields.lastName  || !fields.lastName.value.trim())  showError(fields.lastName,  'Last name is required.');
+
+  const emailVal = fields.email ? fields.email.value.trim() : '';
+  const emailRe  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailVal)           showError(fields.email, 'Email is required.');
+  else if (!emailRe.test(emailVal)) showError(fields.email, 'Please enter a valid email address.');
+
+  if (!fields.message || !fields.message.value.trim()) showError(fields.message, 'Please tell us about your project.');
+
+  if (!valid) return;
+
+  // Loading state
+  btn.disabled   = true;
+  btn.innerHTML  = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="spin"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Sending…';
+  btn.style.opacity = '.75';
+
+  // Simulate async send (replace with real fetch/formspree in production)
+  setTimeout(() => {
+    btn.innerHTML    = '✓ &nbsp;Message sent. We\'ll reply within 24 hours.';
+    btn.style.opacity     = '1';
+    btn.style.background  = 'var(--accent)';
+    btn.style.color       = 'var(--black)';
+    btn.style.borderColor = 'var(--accent)';
+
+    // clear form fields
+    ['firstName','lastName','email','company','message'].forEach(name => {
+      const f = form.querySelector('[name="' + name + '"]');
+      if (f) f.value = '';
+    });
+    const selects = form.querySelectorAll('select');
+    selects.forEach(s => s.selectedIndex = 0);
+  }, 1400);
+}
+
+// Real-time inline validation feedback
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.contact-form-wrap input, .contact-form-wrap textarea').forEach(input => {
+    input.addEventListener('blur', () => {
+      if (input.classList.contains('input-error') && input.value.trim()) {
+        input.classList.remove('input-error');
+        const err = input.parentNode.querySelector('.field-error');
+        if (err) err.remove();
+      }
+    });
+  });
+});
+
+/* ── SMOOTH LINK CLICKS — prevent # jumping ─────────────────── */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#"]');
+  if (a) e.preventDefault();
+});
+</script>
+
+</body>
+</html>
